@@ -4,8 +4,7 @@ import './App.css';
 class App extends React.Component {
   constructor(props) {
     super(props);
-    
-    // Initialize state
+
     this.state = {
       person: {
         fullName: "John Doe",
@@ -17,21 +16,17 @@ class App extends React.Component {
       mountTime: new Date(),
       timeSinceMount: 0
     };
-    
-    // Bind methods
+
     this.toggleShow = this.toggleShow.bind(this);
   }
 
-  // Toggle the shows state
   toggleShow() {
     this.setState(prevState => ({
       shows: !prevState.shows
     }));
   }
 
-  // Component lifecycle methods
   componentDidMount() {
-    // Set up interval to update time since mount
     this.intervalId = setInterval(() => {
       const currentTime = new Date();
       const timeDiff = Math.floor((currentTime - this.state.mountTime) / 1000); // in seconds
@@ -42,7 +37,6 @@ class App extends React.Component {
   }
 
   componentWillUnmount() {
-    // Clear interval when component unmounts
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
@@ -60,12 +54,10 @@ class App extends React.Component {
             {shows ? 'Hide Profile' : 'Show Profile'}
           </button>
 
-          {/* Time since mount */}
           <div className="time-counter">
             <p>Time since component mounted: {timeSinceMount} seconds</p>
           </div>
 
-          {/* Conditional rendering based on shows state */}
           {shows && (
             <div className="profile-card">
               <div className="profile-image">
@@ -87,7 +79,6 @@ class App extends React.Component {
             </div>
           )}
 
-          {/* Fallback message when profile is hidden */}
           {!shows && (
             <div className="hidden-message">
               <p>Click the button above to show the profile</p>
